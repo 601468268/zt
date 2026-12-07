@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-19 | 大模型：DeepSeek-V4-Pro
+  说明：用户注册页（表单校验 + 图形验证码 + 密码加盐哈希存储）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户注册 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>用户注册</h1>
+      <p>填写注册信息，密码将使用 scrypt 加盐哈希加密存储（不存明文）</p>
+    </header>
+
+    <main class="zhangtao_card zhangtao_auth_card">
+      <h2>注册新账号</h2>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoRegUser">用户名</label>
+        <input class="zhangtao_input" id="zhangtaoRegUser" placeholder="3-20 位字母、数字或下划线">
+        <div class="zhangtao_field_err" id="zhangtaoRegUserErr"></div>
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoRegNick">昵称（选填）</label>
+        <input class="zhangtao_input" id="zhangtaoRegNick" placeholder="不填则默认使用用户名">
+        <div class="zhangtao_field_err" id="zhangtaoRegNickErr"></div>
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoRegPass">密码</label>
+        <input class="zhangtao_input" id="zhangtaoRegPass" type="password" placeholder="6-32 位字符">
+        <div class="zhangtao_field_err" id="zhangtaoRegPassErr"></div>
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoRegPass2">确认密码</label>
+        <input class="zhangtao_input" id="zhangtaoRegPass2" type="password" placeholder="再次输入密码">
+        <div class="zhangtao_field_err" id="zhangtaoRegPass2Err"></div>
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoRegCaptcha">验证码</label>
+        <div class="zhangtao_captcha_row">
+          <input class="zhangtao_input" id="zhangtaoRegCaptcha" placeholder="输入右侧 4 位验证码" maxlength="4">
+          <div class="zhangtao_captcha_box" id="zhangtaoRegCaptchaBox" title="看不清？点击刷新验证码"></div>
+        </div>
+        <div class="zhangtao_field_err" id="zhangtaoRegCaptchaErr"></div>
+      </div>
+      <button class="zhangtao_btn" id="zhangtaoRegBtn" style="width: 100%;">注 册</button>
+
+      <div class="zhangtao_auth_links">
+        已有账号？<a href="login.html">去登录</a>
+        <span>·</span>
+        <a href="index.html">返回首页</a>
+      </div>
+
+      <div class="zhangtao_msg_ok" id="zhangtaoRegMsgOk"></div>
+      <div class="zhangtao_msg_err" id="zhangtaoRegMsgErr"></div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

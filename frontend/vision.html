@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：图片识别页（上传图片 → Qwen3-VL 视觉大模型识别内容）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片智能识别 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>图片智能识别</h1>
+      <p>上传一张图片，视觉大模型（Qwen3-VL）识别并描述图片中的内容、文字与场景</p>
+    </header>
+
+    <main>
+      <div class="zhangtao_card">
+        <h2>上传图片</h2>
+        <div class="zhangtao_upload_box" id="zhangtaoVisionUploadBox">
+          <p>点击选择图片，或将图片拖拽到此处</p>
+          <small>支持 JPG / PNG / GIF / WebP / BMP，单张不超过 5MB</small>
+          <input type="file" id="zhangtaoVisionFile" accept="image/*" style="display:none;">
+          <div style="margin-top: 16px;">
+            <button class="zhangtao_btn" type="button" id="zhangtaoVisionPickBtn">选择图片</button>
+          </div>
+        </div>
+        <div class="zhangtao_upload_progress" id="zhangtaoVisionProgress"></div>
+
+        <div class="zhangtao_vision_question" id="zhangtaoVisionQuestionWrap" style="display:none;">
+          <label for="zhangtaoVisionQuestion">自定义问题（可选，留空为全面识别）：</label>
+          <input type="text" id="zhangtaoVisionQuestion" maxlength="200" placeholder="例如：这张图片里的商品是什么牌子？">
+          <button class="zhangtao_btn" type="button" id="zhangtaoVisionAnalyzeBtn">开始识别</button>
+        </div>
+
+        <div class="zhangtao_vision_preview" id="zhangtaoVisionPreviewWrap" style="display:none;">
+          <img id="zhangtaoVisionPreview" alt="图片预览">
+        </div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>识别结果</h2>
+        <div id="zhangtaoVisionResult">
+          <p class="zhangtao_kb_empty">暂无识别结果，请先上传图片</p>
+        </div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>识别历史</h2>
+        <p class="zhangtao_record_count" id="zhangtaoVisionCount"></p>
+        <div id="zhangtaoVisionHistory"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/vision.js"></script>
+</body>
+</html>

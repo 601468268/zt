@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：知识库文件上传页（TXT/PDF 上传、解析、列表、删除）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库文件上传 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>知识库文件上传</h1>
+      <p>上传 PDF/TXT 知识文件，自动解析、分块并建立 TF-IDF 检索索引</p>
+    </header>
+
+    <main>
+      <div class="zhangtao_card">
+        <h2>上传知识文件</h2>
+        <div class="zhangtao_upload_box" id="zhangtaoKbUploadBox">
+          <p>点击选择文件，或将文件拖拽到此处</p>
+          <small>支持 .txt / .pdf，单个文件不超过 5MB</small>
+          <input type="file" id="zhangtaoKbFile" accept=".txt,.pdf" style="display:none;">
+          <div style="margin-top: 16px;">
+            <button class="zhangtao_btn" type="button" id="zhangtaoKbPickBtn">选择文件</button>
+          </div>
+        </div>
+        <div class="zhangtao_upload_progress" id="zhangtaoKbProgress"></div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>已上传文件（<span id="zhangtaoKbFileCount">0</span>）</h2>
+        <div id="zhangtaoKbList">
+          <p class="zhangtao_kb_empty">正在加载…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/kb_upload.js"></script>
+</body>
+</html>

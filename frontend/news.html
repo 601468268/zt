@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：科技新闻列表页（数据来自 MySQL zhangtao_news 表）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻列表 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>科技新闻列表</h1>
+      <p>数据来自 MySQL 数据库 zhangtao_news 表，共 <span id="zhangtaoNewsTotal">-</span> 条</p>
+    </header>
+
+    <main>
+      <div class="zhangtao_card" id="zhangtaoNewsList">
+        <p class="zhangtao_kb_empty">正在加载新闻数据…</p>
+      </div>
+      <div class="zhangtao_pager">
+        <button class="zhangtao_btn zhangtao_btn_ghost" id="zhangtaoNewsPrev" disabled>上一页</button>
+        <span id="zhangtaoNewsPageInfo">第 1 页</span>
+        <button class="zhangtao_btn zhangtao_btn_ghost" id="zhangtaoNewsNext" disabled>下一页</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>

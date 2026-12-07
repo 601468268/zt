@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：商业评论情感分析页（上传 Excel → LLM 判定好评/中评/差评 → 饼状图 + 精选评论）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商业评论情感分析 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>商业评论情感分析</h1>
+      <p>上传 Excel 评论文件，LLM 逐条判定好评/中评/差评，饼状图展示分布并精选有价值评论</p>
+    </header>
+
+    <main>
+      <div class="zhangtao_card">
+        <h2>上传评论 Excel</h2>
+        <div class="zhangtao_upload_box" id="zhangtaoReviewUploadBox">
+          <p>点击选择文件，或将文件拖拽到此处</p>
+          <small>支持 .xlsx / .xls，第一列为评论内容列（表头可包含“评论内容”），单文件不超过 10MB</small>
+          <input type="file" id="zhangtaoReviewFile" accept=".xlsx,.xls" style="display:none;">
+          <div style="margin-top: 16px;">
+            <button class="zhangtao_btn" type="button" id="zhangtaoReviewPickBtn">选择文件</button>
+          </div>
+        </div>
+        <div class="zhangtao_upload_progress" id="zhangtaoReviewProgress"></div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>分析结果</h2>
+        <div class="zhangtao_batch_select">
+          <label for="zhangtaoReviewBatchSelect">历史批次：</label>
+          <select id="zhangtaoReviewBatchSelect"></select>
+        </div>
+        <div id="zhangtaoReviewResult">
+          <p class="zhangtao_kb_empty">暂无分析结果，请先上传 Excel 评论文件（项目根目录附有模拟数据 zhangtao_comments_demo.xlsx）</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：项目首页（Canvas 粒子背景动画 + 全部页面导航入口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 智能应用平台 - 张涛</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_home_title">
+      <h1>LLM 智能应用平台</h1>
+      <div class="zhangtao_home_info">
+        <span class="zhangtao_home_chip">姓名：张涛</span>
+        <span class="zhangtao_home_chip">学号：24001010104</span>
+        <span class="zhangtao_home_chip">班级：计算机24001</span>
+        <span class="zhangtao_home_chip">项目类别：AI 应用（LLM 应用设计）</span>
+        <span class="zhangtao_home_chip">端口：104</span>
+      </div>
+    </header>
+
+    <nav class="zhangtao_nav_grid">
+      <a class="zhangtao_nav_card" href="database.html">
+        <div class="zhangtao_nav_icon">DB</div>
+        <h3>数据库连接测试</h3>
+        <p>输入用户名与密码测试 MySQL 连接，成功与失败均有明确提示。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="news.html">
+        <div class="zhangtao_nav_icon">新</div>
+        <h3>科技新闻列表</h3>
+        <p>从 MySQL 读取科技新闻数据，分页展示最新资讯。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="chat.html">
+        <div class="zhangtao_nav_icon">聊</div>
+        <h3>AI 聊天助手</h3>
+        <p>基础 AI 聊天，支持多轮上下文，超长历史自动压缩。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="kb_upload.html">
+        <div class="zhangtao_nav_icon">库</div>
+        <h3>知识库文件上传</h3>
+        <p>上传 PDF/TXT 知识文件，自动解析、分块并建立检索索引。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="kb_chat.html">
+        <div class="zhangtao_nav_icon">客</div>
+        <h3>知识库智能客服</h3>
+        <p>基于知识库的 RAG 自动问答，回答附带引用来源。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="review.html">
+        <div class="zhangtao_nav_icon">评</div>
+        <h3>商业评论情感分析</h3>
+        <p>上传 Excel 评论文件，LLM 判定好评/中评/差评，饼状图展示并精选有价值评论。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="vision.html">
+        <div class="zhangtao_nav_icon">图</div>
+        <h3>图片智能识别</h3>
+        <p>上传图片，Qwen3-VL 视觉大模型识别内容、文字与场景。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="speech.html">
+        <div class="zhangtao_nav_icon">音</div>
+        <h3>语音识别</h3>
+        <p>浏览器录音，SenseVoiceSmall 转写为文字，可用大模型智能整理。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="login.html">
+        <div class="zhangtao_nav_icon">登</div>
+        <h3>用户登录</h3>
+        <p>用户名密码登录，图形验证码防刷，token 保持登录态 7 天。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="register.html">
+        <div class="zhangtao_nav_icon">注</div>
+        <h3>用户注册</h3>
+        <p>注册新账号，密码 scrypt 加盐哈希加密存储，不保存明文。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="merchant.html">
+        <div class="zhangtao_nav_icon">商</div>
+        <h3>商家中心</h3>
+        <p>商家专属落地页，接口级鉴权：普通用户访问返回 403。</p>
+      </a>
+      <a class="zhangtao_nav_card" href="admin.html">
+        <div class="zhangtao_nav_icon">管</div>
+        <h3>管理后台</h3>
+        <p>管理员专属落地页，平台用户统计，非管理员访问返回 403。</p>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth_guard.js"></script>
+</body>
+</html>

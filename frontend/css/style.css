@@ -1,0 +1,1039 @@
+/*
+ * 姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+ * 说明：全局样式（原生 CSS，无第三方库；所有类名以 zhangtao_ 开头）
+ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #0f1220 0%, #151a30 45%, #10131f 100%);
+  color: #e8ecf8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Canvas 粒子背景 ---------- */
+#zhangtao_bg_canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.zhangtao_page {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---------- 页面头部 ---------- */
+.zhangtao_page_head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.zhangtao_back_link {
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  color: #9fb0d8;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s;
+}
+
+.zhangtao_back_link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.zhangtao_page_head h1 {
+  font-size: 30px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #7ea2ff, #b18cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.zhangtao_page_head p {
+  color: #93a2c4;
+  font-size: 14px;
+}
+
+/* ---------- 玻璃卡片 ---------- */
+.zhangtao_card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 22px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin-bottom: 20px;
+}
+
+.zhangtao_card h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #cdd8f5;
+}
+
+/* ---------- 表单 ---------- */
+.zhangtao_form_row { margin-bottom: 14px; }
+
+.zhangtao_form_row label {
+  display: block;
+  font-size: 13px;
+  color: #9fb0d8;
+  margin-bottom: 6px;
+}
+
+.zhangtao_input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: #eef2ff;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.zhangtao_input:focus { border-color: #7ea2ff; }
+
+.zhangtao_btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5d7bff, #8a5dff);
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.zhangtao_btn:hover { transform: translateY(-1px); }
+.zhangtao_btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.zhangtao_btn_ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #cfd9f5;
+}
+
+.zhangtao_msg_ok {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.4);
+  color: #7ee2a8;
+  font-size: 14px;
+  display: none;
+  word-break: break-all;
+}
+
+.zhangtao_msg_err {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: #f5a89e;
+  font-size: 14px;
+  display: none;
+  word-break: break-all;
+}
+
+.zhangtao_msg_show { display: block; }
+
+/* ---------- 首页 ---------- */
+.zhangtao_home_title {
+  text-align: center;
+  padding: 34px 0 10px;
+}
+
+.zhangtao_home_title h1 {
+  font-size: 40px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #7ea2ff, #b18cff, #7ee2a8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+.zhangtao_home_info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.zhangtao_home_chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  color: #b9c6e8;
+}
+
+.zhangtao_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.zhangtao_nav_card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.22s;
+}
+
+.zhangtao_nav_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(126, 162, 255, 0.55);
+  background: rgba(126, 162, 255, 0.1);
+}
+
+.zhangtao_nav_icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #5d7bff, #8a5dff);
+}
+
+.zhangtao_nav_card:nth-child(2n) .zhangtao_nav_icon { background: linear-gradient(135deg, #20a4f3, #5d7bff); }
+.zhangtao_nav_card:nth-child(3n) .zhangtao_nav_icon { background: linear-gradient(135deg, #26b574, #7ee2a8); }
+.zhangtao_nav_card:nth-child(4n) .zhangtao_nav_icon { background: linear-gradient(135deg, #f39c12, #f7c948); }
+.zhangtao_nav_card:nth-child(5n) .zhangtao_nav_icon { background: linear-gradient(135deg, #e74c3c, #f58b7e); }
+.zhangtao_nav_card:nth-child(6n) .zhangtao_nav_icon { background: linear-gradient(135deg, #9b59b6, #c39bd3); }
+
+.zhangtao_nav_card h3 { font-size: 17px; margin-bottom: 6px; }
+.zhangtao_nav_card p { font-size: 13px; color: #93a2c4; line-height: 1.6; }
+
+/* ---------- 新闻列表 ---------- */
+.zhangtao_news_item {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.zhangtao_news_item:last-child { border-bottom: none; }
+
+.zhangtao_news_item h3 { font-size: 16px; margin-bottom: 6px; color: #dde6ff; }
+
+.zhangtao_news_item p { font-size: 13px; color: #93a2c4; line-height: 1.7; }
+
+.zhangtao_news_meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6f80a8;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.zhangtao_news_meta .zhangtao_tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(126, 162, 255, 0.15);
+  color: #9db9ff;
+}
+
+.zhangtao_pager { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 16px; }
+.zhangtao_pager span { font-size: 13px; color: #93a2c4; }
+
+/* ---------- 聊天 ---------- */
+.zhangtao_chat_layout { display: flex; flex-direction: column; height: calc(100vh - 210px); min-height: 420px; }
+
+.zhangtao_chat_area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zhangtao_chat_bubble {
+  max-width: 78%;
+  padding: 11px 15px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.zhangtao_chat_user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #5d7bff, #7a5dff);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.zhangtao_chat_bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-left-radius: 4px;
+  color: #dde6ff;
+}
+
+.zhangtao_chat_tip {
+  text-align: center;
+  color: #6f80a8;
+  font-size: 12px;
+  padding: 6px;
+}
+
+.zhangtao_chat_input_row { display: flex; gap: 10px; margin-top: 12px; }
+
+.zhangtao_chat_input_row textarea {
+  flex: 1;
+  resize: none;
+  height: 62px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: #eef2ff;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+.zhangtao_chat_toolbar { display: flex; gap: 10px; margin-top: 10px; align-items: center; }
+.zhangtao_chat_toolbar span { font-size: 12px; color: #6f80a8; margin-left: auto; }
+
+/* ---------- 知识库上传 ---------- */
+.zhangtao_upload_box {
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 44px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 14px;
+}
+
+.zhangtao_upload_box:hover, .zhangtao_upload_box_active {
+  border-color: #7ea2ff;
+  background: rgba(126, 162, 255, 0.07);
+}
+
+.zhangtao_upload_box p { color: #93a2c4; font-size: 14px; margin-top: 8px; }
+.zhangtao_upload_box small { color: #6f80a8; font-size: 12px; }
+
+.zhangtao_upload_progress { margin-top: 12px; font-size: 14px; color: #9fb0d8; min-height: 20px; }
+.zhangtao_upload_progress_ok { color: #7ee2a8; }
+.zhangtao_upload_progress_err { color: #f5a89e; }
+
+.zhangtao_kb_item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.zhangtao_kb_item:last-child { border-bottom: none; }
+
+.zhangtao_kb_item_head { display: flex; align-items: center; gap: 10px; }
+
+.zhangtao_kb_item_name { flex: 1; font-size: 14px; color: #dde6ff; word-break: break-all; }
+
+.zhangtao_kb_item_info { font-size: 12px; color: #6f80a8; padding-left: 26px; }
+
+.zhangtao_kb_del_btn {
+  padding: 5px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(231, 76, 60, 0.5);
+  background: transparent;
+  color: #f5a89e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.zhangtao_kb_del_btn:hover { background: rgba(231, 76, 60, 0.15); }
+
+.zhangtao_kb_empty { text-align: center; color: #6f80a8; font-size: 14px; padding: 26px 0; }
+
+/* ---------- 商业评论 ---------- */
+.zhangtao_review_stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.zhangtao_stat_card {
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.zhangtao_stat_card b { display: block; font-size: 26px; margin-bottom: 4px; }
+.zhangtao_stat_card span { font-size: 12px; color: #93a2c4; }
+.zhangtao_stat_positive b { color: #7ee2a8; }
+.zhangtao_stat_neutral b { color: #f7c948; }
+.zhangtao_stat_negative b { color: #f58b7e; }
+.zhangtao_stat_featured b { color: #b18cff; }
+
+/* ---------- 图片识别 ---------- */
+.zhangtao_vision_question { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.zhangtao_vision_question label { font-size: 13px; color: #9db9ff; }
+.zhangtao_vision_question input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 162, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8eeff;
+  font-size: 14px;
+  outline: none;
+}
+.zhangtao_vision_question input[type="text"]:focus { border-color: #7ea2ff; }
+.zhangtao_vision_preview { margin-top: 18px; text-align: center; }
+.zhangtao_vision_preview img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.zhangtao_vision_desc p {
+  margin: 8px 0;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #dbe4ff;
+}
+.zhangtao_record_meta { font-size: 12px; color: #93a2c4; margin: 0 0 12px; }
+
+/* ---------- 历史记录通用 ---------- */
+.zhangtao_record_count { font-size: 13px; color: #93a2c4; margin: 0 0 10px; }
+.zhangtao_record_item {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.zhangtao_record_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.zhangtao_record_head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #e8eeff;
+  word-break: break-all;
+}
+.zhangtao_record_time { font-size: 12px; color: #93a2c4; flex-shrink: 0; }
+.zhangtao_record_body {
+  font-size: 13px;
+  color: #b9c6e8;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* ---------- 语音识别 ---------- */
+.zhangtao_record_area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 0 6px;
+  flex-wrap: wrap;
+}
+.zhangtao_record_btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 40px;
+  background: linear-gradient(135deg, #5b7cff, #8a5bff);
+  box-shadow: 0 10px 30px rgba(91, 124, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zhangtao_record_btn:hover { transform: scale(1.06); }
+.zhangtao_record_btn:active { transform: scale(0.96); }
+.zhangtao_record_btn_active {
+  background: linear-gradient(135deg, #ff5b7c, #ff7a5b);
+  box-shadow: 0 10px 30px rgba(255, 91, 124, 0.45);
+  animation: zhangtaoPulse 1.2s ease-in-out infinite;
+}
+@keyframes zhangtaoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 91, 124, 0.5); }
+  50% { box-shadow: 0 0 0 18px rgba(255, 91, 124, 0); }
+}
+.zhangtao_record_info { text-align: center; min-width: 180px; }
+.zhangtao_record_status { font-size: 14px; color: #c9d5f5; margin: 0 0 6px; }
+.zhangtao_record_timer {
+  font-size: 34px;
+  font-weight: 700;
+  color: #e8eeff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+.zhangtao_speech_options {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #9db9ff;
+}
+.zhangtao_speech_options input[type="checkbox"] { accent-color: #7ea2ff; }
+.zhangtao_speech_or { color: #6f80a8; }
+.zhangtao_speech_text {
+  padding: 14px 16px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.zhangtao_speech_text strong { display: block; font-size: 13px; color: #9db9ff; margin-bottom: 8px; }
+.zhangtao_speech_text p { margin: 0; font-size: 14px; color: #dbe4ff; line-height: 1.8; white-space: pre-wrap; }
+
+
+.zhangtao_pie_wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; padding: 10px 0; }
+
+.zhangtao_pie_legend { display: flex; flex-direction: column; gap: 10px; }
+
+.zhangtao_pie_legend_item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #cdd8f5; }
+
+.zhangtao_pie_dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.zhangtao_review_list { display: flex; flex-direction: column; gap: 12px; }
+
+.zhangtao_review_item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zhangtao_review_item_top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+
+.zhangtao_review_item p { font-size: 14px; color: #d5ddef; line-height: 1.75; }
+
+.zhangtao_review_item .zhangtao_review_summary { font-size: 12px; color: #93a2c4; margin-top: 8px; }
+
+.zhangtao_badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.zhangtao_badge_positive { background: rgba(46, 204, 113, 0.16); color: #7ee2a8; border: 1px solid rgba(46, 204, 113, 0.4); }
+.zhangtao_badge_neutral { background: rgba(243, 156, 18, 0.16); color: #f7c948; border: 1px solid rgba(243, 156, 18, 0.4); }
+.zhangtao_badge_negative { background: rgba(231, 76, 60, 0.16); color: #f58b7e; border: 1px solid rgba(231, 76, 60, 0.4); }
+
+.zhangtao_badge_featured { background: rgba(177, 140, 255, 0.18); color: #cdb3ff; border: 1px solid rgba(177, 140, 255, 0.45); }
+
+.zhangtao_badge_aspect {
+  background: rgba(255, 255, 255, 0.08);
+  color: #9fb0d8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: normal;
+}
+
+.zhangtao_batch_select { margin-bottom: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.zhangtao_batch_select label { font-size: 13px; color: #9fb0d8; }
+.zhangtao_batch_select select {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: #eef2ff;
+  font-size: 13px;
+  outline: none;
+}
+
+.zhangtao_filter_row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.zhangtao_filter_btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #9fb0d8;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.zhangtao_filter_btn_active { background: rgba(126, 162, 255, 0.2); color: #cfe0ff; border-color: #7ea2ff; }
+
+/* ---------- 登录 / 注册 ---------- */
+.zhangtao_auth_card { max-width: 480px; margin: 0 auto; }
+
+.zhangtao_captcha_row { display: flex; gap: 10px; align-items: center; }
+.zhangtao_captcha_row .zhangtao_input { flex: 1; min-width: 0; }
+
+.zhangtao_captcha_box {
+  width: 132px;
+  height: 44px;
+  flex: none;
+  cursor: pointer;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #f2f5ff;
+  transition: opacity 0.2s;
+}
+.zhangtao_captcha_box:hover { opacity: 0.85; }
+.zhangtao_captcha_box svg { display: block; }
+
+.zhangtao_field_err { display: none; color: #f5a89e; font-size: 12px; margin-top: 5px; }
+.zhangtao_field_err_show { display: block; }
+
+.zhangtao_auth_links { margin-top: 14px; text-align: center; font-size: 13px; color: #93a2c4; }
+.zhangtao_auth_links a { color: #9db9ff; text-decoration: none; margin: 0 6px; }
+.zhangtao_auth_links a:hover { text-decoration: underline; }
+
+.zhangtao_user_card { text-align: center; padding: 10px 0 6px; }
+.zhangtao_user_card h2 { margin-bottom: 10px; }
+.zhangtao_user_card b { color: #7ee2a8; }
+.zhangtao_user_card button { margin: 0 6px; }
+.zhangtao_user_meta { font-size: 13px; color: #93a2c4; margin-bottom: 16px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .zhangtao_page { padding: 18px 12px 40px; }
+  .zhangtao_home_title h1 { font-size: 30px; }
+  .zhangtao_page_head h1 { font-size: 24px; }
+  .zhangtao_back_link { position: static; display: inline-block; margin-bottom: 12px; }
+  .zhangtao_page_head { text-align: left; }
+  .zhangtao_chat_bubble { max-width: 92%; }
+}
+
+/* ==================== 管理后台控制台 ==================== */
+
+.zhangtao_msg_hidden { display: none !important; }
+
+/* 整体布局 */
+.zhangtao_admin_layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px;
+  gap: 18px;
+}
+
+.zhangtao_admin_sidebar {
+  width: 210px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+}
+
+.zhangtao_admin_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e8ecf8;
+  margin-bottom: 22px;
+  padding: 0 6px;
+}
+
+.zhangtao_admin_logo_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: linear-gradient(135deg, #5d7bff, #8a5dff);
+  color: #fff;
+}
+
+.zhangtao_admin_nav { display: flex; flex-direction: column; gap: 6px; }
+
+.zhangtao_admin_nav_item {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #93a2c4;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.zhangtao_admin_nav_item:hover { background: rgba(126, 162, 255, 0.12); color: #e8ecf8; }
+
+.zhangtao_admin_nav_item.active {
+  background: linear-gradient(90deg, rgba(93, 123, 255, 0.25), rgba(138, 93, 255, 0.18));
+  color: #e8ecf8;
+  border-left-color: #7ea2ff;
+  font-weight: 600;
+}
+
+.zhangtao_admin_sidebar_foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zhangtao_admin_sidebar_foot a { color: #93a2c4; font-size: 13px; text-decoration: none; padding: 4px 6px; }
+.zhangtao_admin_sidebar_foot a:hover { color: #7ea2ff; }
+
+/* 主区域 */
+.zhangtao_admin_main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.zhangtao_admin_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.zhangtao_admin_topbar h1 { font-size: 22px; color: #e8ecf8; }
+
+.zhangtao_admin_userbox { display: flex; align-items: center; gap: 10px; }
+
+.zhangtao_admin_identity { color: #93a2c4; font-size: 13px; }
+.zhangtao_admin_identity b { color: #7ee2a8; }
+
+.zhangtao_admin_logout_btn { padding: 6px 14px; font-size: 12px; }
+
+.zhangtao_admin_content { display: flex; flex-direction: column; gap: 14px; }
+
+.zhangtao_admin_section { display: flex; flex-direction: column; gap: 14px; }
+
+/* 无权限提示 */
+.zhangtao_admin_forbidden {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.zhangtao_admin_forbidden h2 { color: #f58b7e; margin-bottom: 12px; font-size: 20px; }
+.zhangtao_admin_forbidden p { color: #93a2c4; font-size: 14px; margin-bottom: 8px; }
+.zhangtao_admin_forbidden_tip { font-size: 12px !important; color: #6f80a8 !important; }
+
+/* 仪表盘统计卡片 */
+.zhangtao_dash_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.zhangtao_dash_stat { text-align: left; padding: 16px 18px; }
+
+/* 图表区 */
+.zhangtao_chart_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.zhangtao_chart_card { padding: 18px; }
+
+.zhangtao_chart_card h3 { font-size: 15px; color: #e8ecf8; margin-bottom: 6px; }
+
+.zhangtao_chart_source { font-size: 12px; color: #6f80a8; margin-bottom: 10px; }
+
+.zhangtao_chart_canvas { width: 100%; height: 260px; display: block; }
+
+.zhangtao_chart_donut_row { display: flex; align-items: center; gap: 14px; }
+
+.zhangtao_chart_donut { width: 55%; height: 240px; display: block; }
+
+.zhangtao_legend { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.zhangtao_legend_item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #93a2c4;
+  flex-wrap: wrap;
+}
+
+.zhangtao_legend_dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.zhangtao_legend_item b { color: #e8ecf8; font-size: 14px; }
+.zhangtao_legend_item em { font-style: normal; color: #6f80a8; font-size: 12px; margin-left: auto; }
+
+/* 热门新闻 TOP5 */
+.zhangtao_topnews_list { list-style: none; margin: 0; padding: 0; }
+
+.zhangtao_topnews_list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.zhangtao_topnews_list li:last-child { border-bottom: none; }
+
+.zhangtao_topnews_rank {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: rgba(126, 162, 255, 0.15);
+  color: #7ea2ff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zhangtao_topnews_list li:nth-child(-n+3) .zhangtao_topnews_rank {
+  background: linear-gradient(135deg, #5d7bff, #8a5dff);
+  color: #fff;
+}
+
+.zhangtao_topnews_title {
+  flex: 1;
+  color: #e8ecf8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhangtao_topnews_views { color: #f7c948; font-size: 13px; flex-shrink: 0; }
+.zhangtao_topnews_empty { color: #6f80a8; padding: 10px 4px; }
+
+/* 工具栏 */
+.zhangtao_admin_toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.zhangtao_admin_search { width: 260px; }
+
+.zhangtao_admin_select { width: 130px; }
+
+.zhangtao_btn_primary {
+  background: linear-gradient(90deg, #5d7bff, #8a5dff);
+  border: none;
+  color: #fff;
+}
+
+.zhangtao_btn_primary:hover { box-shadow: 0 4px 18px rgba(93, 123, 255, 0.4); }
+
+.zhangtao_btn_danger { background: rgba(231, 76, 60, 0.9); border: none; color: #fff; }
+.zhangtao_btn_danger:hover { box-shadow: 0 4px 18px rgba(231, 76, 60, 0.4); }
+
+/* 表格 */
+.zhangtao_admin_table_card { padding: 6px 14px 14px; overflow-x: auto; }
+
+.zhangtao_admin_table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+
+.zhangtao_admin_table th {
+  text-align: left;
+  color: #6f80a8;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.zhangtao_admin_table td {
+  padding: 11px 8px;
+  color: #c6d0e8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.zhangtao_admin_table tbody tr:hover { background: rgba(126, 162, 255, 0.07); }
+
+.zhangtao_admin_table .zhangtao_table_title {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhangtao_table_empty { text-align: center; color: #6f80a8 !important; padding: 30px 8px !important; }
+
+.zhangtao_table_ops { white-space: nowrap; }
+
+.zhangtao_op_btn {
+  color: #7ea2ff;
+  font-size: 12px;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.zhangtao_op_btn:hover { text-decoration: underline; }
+.zhangtao_op_btn.zhangtao_op_del { color: #f58b7e; }
+
+/* 情感标签 */
+.zhangtao_sent_pos { background: rgba(52, 211, 153, 0.14) !important; color: #7ee2a8 !important; }
+.zhangtao_sent_neu { background: rgba(251, 191, 36, 0.14) !important; color: #f7c948 !important; }
+.zhangtao_sent_neg { background: rgba(248, 113, 113, 0.14) !important; color: #f58b7e !important; }
+
+/* 分页 */
+.zhangtao_pager_info { font-size: 12px; color: #93a2c4; }
+.zhangtao_pager_btn { padding: 5px 14px; font-size: 12px; }
+
+/* 模态框 */
+.zhangtao_modal_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 8, 20, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.zhangtao_modal_box {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #161b2e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+
+.zhangtao_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.zhangtao_modal_head h3 { font-size: 16px; color: #e8ecf8; }
+
+.zhangtao_modal_close {
+  background: none;
+  border: none;
+  color: #93a2c4;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.zhangtao_modal_close:hover { color: #f58b7e; }
+
+.zhangtao_modal_body .zhangtao_form_row label { display: block; font-size: 12px; color: #93a2c4; margin-bottom: 6px; }
+
+.zhangtao_modal_err {
+  background: rgba(231, 76, 60, 0.14);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: #f58b7e;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.zhangtao_modal_text { color: #c6d0e8; font-size: 14px; line-height: 1.7; word-break: break-all; }
+
+.zhangtao_modal_foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.zhangtao_textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+.zhangtao_form_two_col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.zhangtao_checkbox_row {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  color: #c6d0e8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zhangtao_checkbox_row input { accent-color: #7ea2ff; }
+
+/* 详情弹窗 */
+.zhangtao_detail_list { margin-bottom: 10px; }
+
+.zhangtao_detail_row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.zhangtao_detail_row span { color: #6f80a8; flex-shrink: 0; }
+.zhangtao_detail_row b { color: #e8ecf8; font-weight: 500; text-align: right; word-break: break-all; }
+
+.zhangtao_detail_block { margin-top: 14px; }
+.zhangtao_detail_block span { display: block; font-size: 12px; color: #6f80a8; margin-bottom: 6px; }
+.zhangtao_detail_block p { color: #c6d0e8; font-size: 13px; line-height: 1.7; word-break: break-all; }
+
+/* 后台响应式 */
+@media (max-width: 1024px) {
+  .zhangtao_chart_grid { grid-template-columns: 1fr; }
+  .zhangtao_admin_layout { flex-direction: column; }
+  .zhangtao_admin_sidebar { width: 100%; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .zhangtao_admin_nav { flex-direction: row; flex-wrap: wrap; }
+  .zhangtao_admin_sidebar_foot { border-top: none; padding-top: 0; margin-top: 0; flex-direction: row; }
+}
+

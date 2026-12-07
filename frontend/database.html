@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：数据库连接测试页（输入用户名/密码，成功和错误都有提示）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>数据库连接测试</h1>
+      <p>输入 MySQL 用户名与密码，测试数据库连接，成功和错误都有提示</p>
+    </header>
+
+    <main class="zhangtao_card" style="max-width: 520px; margin: 0 auto;">
+      <h2>连接参数</h2>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoDbHost">主机地址</label>
+        <input class="zhangtao_input" id="zhangtaoDbHost" value="localhost" placeholder="localhost">
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoDbPort">端口</label>
+        <input class="zhangtao_input" id="zhangtaoDbPort" value="3306" placeholder="3306">
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoDbUser">用户名</label>
+        <input class="zhangtao_input" id="zhangtaoDbUser" placeholder="root">
+      </div>
+      <div class="zhangtao_form_row">
+        <label for="zhangtaoDbPassword">密码</label>
+        <input class="zhangtao_input" id="zhangtaoDbPassword" type="password" placeholder="请输入密码">
+      </div>
+      <button class="zhangtao_btn" id="zhangtaoDbTestBtn">测试连接</button>
+
+      <div class="zhangtao_msg_ok" id="zhangtaoDbMsgOk"></div>
+      <div class="zhangtao_msg_err" id="zhangtaoDbMsgErr"></div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/database.js"></script>
+</body>
+</html>

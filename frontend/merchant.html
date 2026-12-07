@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-19 | 大模型：DeepSeek-V4-Pro
+  说明：商家中心（merchant 角色落地页，接口级鉴权演示：普通用户访问返回 403）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商家中心 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>商家中心</h1>
+      <p>商家专属落地页：仅 merchant 角色可访问商家概览接口，其他角色访问返回 403</p>
+    </header>
+
+    <main class="zhangtao_card zhangtao_auth_card" style="max-width: 560px;">
+      <div class="zhangtao_msg_err" id="zhangtaoMerchantErr"></div>
+
+      <div id="zhangtaoMerchantBody">
+        <div class="zhangtao_user_card">
+          <h2>欢迎，<b id="zhangtaoMerchantName">-</b></h2>
+          <p class="zhangtao_user_meta">
+            账号：<span id="zhangtaoMerchantAccount">-</span> ·
+            身份：<span class="zhangtao_tag">商家 merchant</span>
+          </p>
+        </div>
+
+        <div class="zhangtao_review_stats">
+          <div class="zhangtao_stat_card zhangtao_stat_positive"><b id="zhangtaoMerchantCount">-</b><span>平台商家总数</span></div>
+          <div class="zhangtao_stat_card"><b id="zhangtaoMerchantRegAt">-</b><span>注册时间</span></div>
+          <div class="zhangtao_stat_card"><b id="zhangtaoMerchantLastLogin">-</b><span>最近登录</span></div>
+        </div>
+
+        <div class="zhangtao_auth_links">
+          <a href="index.html">返回首页</a>
+          <span>·</span>
+          <a href="login.html">切换账号</a>
+          <span>·</span>
+          <a href="#" id="zhangtaoMerchantLogout">退出登录</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/merchant.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：语音识别页（浏览器录音 → SenseVoiceSmall 转写为文字，可选 AI 整理）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>语音识别</h1>
+      <p>对着麦克风说话，SenseVoiceSmall 语音大模型将语音转写为文字，并可一键智能整理</p>
+    </header>
+
+    <main>
+      <div class="zhangtao_card">
+        <h2>录音转写</h2>
+        <div class="zhangtao_record_area">
+          <button class="zhangtao_record_btn" type="button" id="zhangtaoSpeechRecordBtn" title="点击开始录音">
+            <span id="zhangtaoSpeechRecordIcon">🎙️</span>
+          </button>
+          <div class="zhangtao_record_info">
+            <p class="zhangtao_record_status" id="zhangtaoSpeechStatus">点击麦克风按钮开始录音</p>
+            <p class="zhangtao_record_timer" id="zhangtaoSpeechTimer">00:00</p>
+          </div>
+        </div>
+        <div class="zhangtao_upload_progress" id="zhangtaoSpeechProgress"></div>
+        <div class="zhangtao_speech_options">
+          <label><input type="checkbox" id="zhangtaoSpeechPolish" checked> 转写后用 AI 整理润色</label>
+          <span class="zhangtao_speech_or">或直接上传音频文件：</span>
+          <input type="file" id="zhangtaoSpeechFile" accept=".wav,.mp3,.ogg,.m4a,.flac,.webm,.aac,audio/*" style="display:none;">
+          <button class="zhangtao_btn" type="button" id="zhangtaoSpeechPickBtn">选择音频文件</button>
+        </div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>转写结果</h2>
+        <div id="zhangtaoSpeechResult">
+          <p class="zhangtao_kb_empty">暂无转写结果，请先录音或上传音频</p>
+        </div>
+      </div>
+
+      <div class="zhangtao_card">
+        <h2>转写历史</h2>
+        <p class="zhangtao_record_count" id="zhangtaoSpeechCount"></p>
+        <div id="zhangtaoSpeechHistory"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/speech.js"></script>
+</body>
+</html>

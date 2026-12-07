@@ -1,0 +1,20 @@
+{
+  "name": "zhangtao-llm-app",
+  "version": "1.0.0",
+  "description": "LLM应用设计 - 全栈项目（学号24001010104 张涛，端口104）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "zhangtao (24001010104)",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "pdf-parse": "^2.4.5",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-19 | 大模型：DeepSeek-V4-Pro
+  说明：管理后台控制台（仅 admin 角色可进入，接口级鉴权）
+        - 仪表盘：统计卡片 + 环形图 / 柱状图 / 折线图（全部由 /api/admin/dashboard/stats 真实数据驱动）
+        - 用户 / 新闻 / 评论 三个实体管理：增删改查 + 搜索 + 分页 + 详情
+        - 未登录访问管理接口返回 401，非 admin 角色返回 403
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_admin_layout">
+    <!-- 左侧导航 -->
+    <aside class="zhangtao_admin_sidebar">
+      <div class="zhangtao_admin_logo">
+        <span class="zhangtao_admin_logo_icon">后台</span>
+        <span>管理控制台</span>
+      </div>
+      <nav class="zhangtao_admin_nav" id="zhangtaoAdminNav">
+        <a href="javascript:void(0)" class="zhangtao_admin_nav_item active" data-section="zhangtaoSecDashboard" data-title="仪表盘">仪表盘</a>
+        <a href="javascript:void(0)" class="zhangtao_admin_nav_item" data-section="zhangtaoSecUsers" data-title="用户管理">用户管理</a>
+        <a href="javascript:void(0)" class="zhangtao_admin_nav_item" data-section="zhangtaoSecNews" data-title="新闻管理">新闻管理</a>
+        <a href="javascript:void(0)" class="zhangtao_admin_nav_item" data-section="zhangtaoSecReviews" data-title="评论管理">评论管理</a>
+      </nav>
+      <div class="zhangtao_admin_sidebar_foot">
+        <a href="index.html">返回首页</a>
+        <a href="login.html">切换账号</a>
+      </div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <div class="zhangtao_admin_main">
+      <header class="zhangtao_admin_topbar">
+        <h1 id="zhangtaoAdminPageTitle">仪表盘</h1>
+        <div class="zhangtao_admin_userbox">
+          <span class="zhangtao_admin_identity">
+            管理员：<b id="zhangtaoAdminName">-</b>
+          </span>
+          <span class="zhangtao_tag" id="zhangtaoAdminRoleTag">admin</span>
+          <button id="zhangtaoAdminLogout" class="zhangtao_btn zhangtao_btn_ghost zhangtao_admin_logout_btn">退出登录</button>
+        </div>
+      </header>
+
+      <!-- 非管理员访问提示（403） -->
+      <div id="zhangtaoAdminForbidden" class="zhangtao_card zhangtao_admin_forbidden zhangtao_msg_hidden">
+        <h2>无权限访问管理后台（403）</h2>
+        <p id="zhangtaoAdminForbiddenMsg">-</p>
+        <p class="zhangtao_admin_forbidden_tip">说明：管理接口在后端统一鉴权，非 admin 角色访问 /api/admin/* 将返回 HTTP 403。</p>
+        <div class="zhangtao_auth_links">
+          <a href="index.html">返回首页</a>
+          <span>·</span>
+          <a href="login.html">切换账号</a>
+        </div>
+      </div>
+
+      <main class="zhangtao_admin_content" id="zhangtaoAdminContent">
+        <!-- ============ 仪表盘 ============ -->
+        <section id="zhangtaoSecDashboard" class="zhangtao_admin_section">
+          <div class="zhangtao_dash_cards" id="zhangtaoDashCards"></div>
+
+          <div class="zhangtao_chart_grid">
+            <div class="zhangtao_card zhangtao_chart_card">
+              <h3>评论情感分布（环形图）</h3>
+              <p class="zhangtao_chart_source">数据来源：MySQL 表 zhangtao_reviews</p>
+              <div class="zhangtao_chart_donut_row">
+                <canvas id="zhangtaoChartSentiment" class="zhangtao_chart_donut"></canvas>
+                <div id="zhangtaoChartSentimentLegend" class="zhangtao_legend"></div>
+              </div>
+            </div>
+            <div class="zhangtao_card zhangtao_chart_card">
+              <h3>新闻分类分布（柱状图）</h3>
+              <p class="zhangtao_chart_source">数据来源：MySQL 表 zhangtao_news（GROUP BY 分类）</p>
+              <canvas id="zhangtaoChartCategory" class="zhangtao_chart_canvas"></canvas>
+            </div>
+            <div class="zhangtao_card zhangtao_chart_card">
+              <h3>近 7 天用户注册趋势（折线图）</h3>
+              <p class="zhangtao_chart_source">数据来源：MySQL 表 zhangtao_users（按注册日期聚合）</p>
+              <canvas id="zhangtaoChartTrend" class="zhangtao_chart_canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="zhangtao_card zhangtao_chart_card">
+            <h3>热门新闻 TOP 5（按浏览量）</h3>
+            <p class="zhangtao_chart_source">数据来源：MySQL 表 zhangtao_news（ORDER BY 浏览量 DESC）</p>
+            <ol id="zhangtaoDashTopNews" class="zhangtao_topnews_list"></ol>
+          </div>
+        </section>
+
+        <!-- ============ 用户管理 ============ -->
+        <section id="zhangtaoSecUsers" class="zhangtao_admin_section zhangtao_msg_hidden">
+          <div class="zhangtao_admin_toolbar">
+            <input id="zhangtaoUserSearch" class="zhangtao_input zhangtao_admin_search" placeholder="搜索用户名 / 昵称">
+            <button id="zhangtaoUserSearchBtn" class="zhangtao_btn">搜索</button>
+            <button id="zhangtaoUserResetBtn" class="zhangtao_btn zhangtao_btn_ghost">重置</button>
+            <button id="zhangtaoUserAddBtn" class="zhangtao_btn zhangtao_btn_primary">新建用户</button>
+          </div>
+          <div class="zhangtao_card zhangtao_admin_table_card">
+            <table class="zhangtao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>用户名</th><th>昵称</th><th>角色</th><th>注册时间</th><th>最后登录</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhangtaoUserTbody"></tbody>
+            </table>
+            <div id="zhangtaoUserPager" class="zhangtao_pager"></div>
+          </div>
+        </section>
+
+        <!-- ============ 新闻管理 ============ -->
+        <section id="zhangtaoSecNews" class="zhangtao_admin_section zhangtao_msg_hidden">
+          <div class="zhangtao_admin_toolbar">
+            <input id="zhangtaoNewsSearch" class="zhangtao_input zhangtao_admin_search" placeholder="搜索新闻标题">
+            <button id="zhangtaoNewsSearchBtn" class="zhangtao_btn">搜索</button>
+            <button id="zhangtaoNewsResetBtn" class="zhangtao_btn zhangtao_btn_ghost">重置</button>
+            <button id="zhangtaoNewsAddBtn" class="zhangtao_btn zhangtao_btn_primary">新建新闻</button>
+          </div>
+          <div class="zhangtao_card zhangtao_admin_table_card">
+            <table class="zhangtao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>标题</th><th>分类</th><th>作者</th><th>来源</th><th>发布时间</th><th>浏览量</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhangtaoNewsTbody"></tbody>
+            </table>
+            <div id="zhangtaoNewsPager" class="zhangtao_pager"></div>
+          </div>
+        </section>
+
+        <!-- ============ 评论管理 ============ -->
+        <section id="zhangtaoSecReviews" class="zhangtao_admin_section zhangtao_msg_hidden">
+          <div class="zhangtao_admin_toolbar">
+            <input id="zhangtaoReviewSearch" class="zhangtao_input zhangtao_admin_search" placeholder="搜索评论内容">
+            <select id="zhangtaoReviewSentiment" class="zhangtao_input zhangtao_admin_select">
+              <option value="">全部情感</option>
+              <option value="positive">好评</option>
+              <option value="neutral">中评</option>
+              <option value="negative">差评</option>
+            </select>
+            <button id="zhangtaoReviewSearchBtn" class="zhangtao_btn">搜索</button>
+            <button id="zhangtaoReviewResetBtn" class="zhangtao_btn zhangtao_btn_ghost">重置</button>
+            <button id="zhangtaoReviewAddBtn" class="zhangtao_btn zhangtao_btn_primary">新建评论</button>
+          </div>
+          <div class="zhangtao_card zhangtao_admin_table_card">
+            <table class="zhangtao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>评论内容</th><th>情感</th><th>置信度</th><th>精选</th><th>所属批次</th><th>时间</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhangtaoReviewTbody"></tbody>
+            </table>
+            <div id="zhangtaoReviewPager" class="zhangtao_pager"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/admin_users.js"></script>
+  <script src="js/admin_news.js"></script>
+  <script src="js/admin_reviews.js"></script>
+</body>
+</html>

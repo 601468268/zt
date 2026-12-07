@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：知识库智能客服页（RAG 检索增强问答，标注引用来源）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库智能客服 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>知识库智能客服</h1>
+      <p>基于已上传知识库的 RAG 自动问答（先在「知识库文件上传」页上传知识文件）</p>
+    </header>
+
+    <main class="zhangtao_card">
+      <div class="zhangtao_chat_layout">
+        <div class="zhangtao_chat_area" id="zhangtaoKbChatArea">
+          <div class="zhangtao_chat_bubble zhangtao_chat_bot">你好！我是知识库专属客服，请告诉我你想咨询的问题。</div>
+        </div>
+        <div class="zhangtao_chat_input_row">
+          <textarea id="zhangtaoKbChatInput" placeholder="输入问题，Enter 发送 / Shift+Enter 换行"></textarea>
+          <button class="zhangtao_btn" id="zhangtaoKbChatSendBtn">发送</button>
+        </div>
+        <div class="zhangtao_chat_toolbar">
+          <button class="zhangtao_btn zhangtao_btn_ghost" id="zhangtaoKbChatResetBtn">重置会话</button>
+          <span id="zhangtaoKbChatStatus"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/kb_chat.js"></script>
+</body>
+</html>

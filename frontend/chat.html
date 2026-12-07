@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  姓名：张涛 | 学号：24001010104 | 时间：2026-11-16 | 大模型：DeepSeek-V4-Pro
+  说明：AI 聊天页（多轮对话上下文，后端代理调用大模型）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天助手 - LLM 智能应用平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zhangtao_bg_canvas"></canvas>
+
+  <div class="zhangtao_page">
+    <header class="zhangtao_page_head">
+      <a class="zhangtao_back_link" href="index.html">← 返回首页</a>
+      <h1>AI 聊天助手</h1>
+      <p>支持多轮对话上下文；历史过长时自动压缩（Enter 发送，Shift+Enter 换行）</p>
+    </header>
+
+    <main class="zhangtao_card">
+      <div class="zhangtao_chat_layout">
+        <div class="zhangtao_chat_area" id="zhangtaoChatArea">
+          <div class="zhangtao_chat_bubble zhangtao_chat_bot">你好！我是「张涛 AI 助手」，有什么可以帮你的吗？</div>
+        </div>
+        <div class="zhangtao_chat_input_row">
+          <textarea id="zhangtaoChatInput" placeholder="输入消息，Enter 发送 / Shift+Enter 换行"></textarea>
+          <button class="zhangtao_btn" id="zhangtaoChatSendBtn">发送</button>
+        </div>
+        <div class="zhangtao_chat_toolbar">
+          <button class="zhangtao_btn zhangtao_btn_ghost" id="zhangtaoChatResetBtn">重置会话</button>
+          <span id="zhangtaoChatStatus"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
